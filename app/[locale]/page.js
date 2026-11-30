@@ -8,7 +8,7 @@ import { ArrowLeft, ArrowRight, Minus, Plus } from 'lucide-react'
 import { useLanguage } from '@/lib/LanguageContext'
 import PropertyCard from '@/components/PropertyCard'
 import Calendar from '@/components/Calendar'
-import HeroVideo from '@/components/HeroVideo'
+import HeroSlideshow from '@/components/HeroSlideshow'
 import properties from '@/data/properties'
 
 // The testimonials in lib/translations.js are placeholder text, not real guest
@@ -248,8 +248,12 @@ export default function HomePage() {
       {/* ── HERO ─────────────────────────────────────────────── */}
       <section className="relative h-[60svh] min-h-[420px] md:h-[92vh] md:min-h-[640px]">
         <div className="absolute inset-0 bg-navy overflow-hidden">
-          <HeroVideo />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-black/10 to-black/45" />
+          {/* Signature villas crossfade (chosen over the old sea video, 2026-11-30;
+              components/HeroVideo.js is kept in case it's wanted again) */}
+          <HeroSlideshow lang={lang} />
+          <div className="absolute inset-0 pointer-events-none bg-gradient-to-b from-black/35 via-black/5 to-black/45" />
+          {/* extra soft shade behind the headline side, for busy photos */}
+          <div className="absolute inset-0 pointer-events-none bg-gradient-to-r from-black/35 via-black/10 to-transparent" />
         </div>
 
         <div className="relative z-10 h-full max-w-7xl mx-auto px-5 sm:px-6 lg:px-10 flex flex-col justify-end pb-16 md:pb-40">
