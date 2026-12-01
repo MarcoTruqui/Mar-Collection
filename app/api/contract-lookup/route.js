@@ -1,3 +1,4 @@
+import { paymentsEnabled } from '@/lib/paypal'
 import { NextResponse } from 'next/server'
 import properties from '@/data/properties'
 import { getBookingByToken, villaNameToSlug } from '@/lib/appsScript'
@@ -44,6 +45,8 @@ export async function GET(request) {
       // one printed in the signed contract PDF and charged on /booking-payment.
       paymentPlan: booking.paymentPlan || '',
       installments: Array.isArray(booking.installments) ? booking.installments : [],
+      // Server setting (Vercel): after signing, send the guest to /booking-payment
+      paymentsEnabled: paymentsEnabled(),
     })
   } catch (error) {
     console.error('contract-lookup error:', error)

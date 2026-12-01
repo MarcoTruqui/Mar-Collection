@@ -186,16 +186,21 @@ function BookingPaymentContent() {
             {loading ? c.processing : `${c.card} · ${money(plan.dueNow, currency)}`}
           </button>
 
-          <p className="text-center text-[11px] uppercase tracking-label text-navy/45 my-4">{c.orPaypal}</p>
-          <PayPalScriptProvider options={{ clientId: process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || 'test', currency: currency || 'MXN', locale: lang === 'es' ? 'es_MX' : 'en_US' }}>
-            <PayPalButtons
-              fundingSource={FUNDING.PAYPAL}
-              style={{ layout: 'horizontal', color: 'gold', shape: 'rect', label: 'paypal', height: 44, tagline: false }}
-              createOrder={createPayPalOrder}
-              onApprove={onPayPalApprove}
-              onError={() => setPayError(c.failed)}
-            />
-          </PayPalScriptProvider>
+          {/* PayPal shows only once the server has a PayPal Client ID configured */}
+          {booking.paypalClientId && (
+            <>
+              <p className="text-center text-[11px] uppercase tracking-label text-navy/45 my-4">{c.orPaypal}</p>
+              <PayPalScriptProvider options={{ clientId: booking.paypalClientId, currency: currency || 'MXN', locale: lang === 'es' ? 'es_MX' : 'en_US' }}>
+                <PayPalButtons
+                  fundingSource={FUNDING.PAYPAL}
+                  style={{ layout: 'horizontal', color: 'gold', shape: 'rect', label: 'paypal', height: 44, tagline: false }}
+                  createOrder={createPayPalOrder}
+                  onApprove={onPayPalApprove}
+                  onError={() => setPayError(c.failed)}
+                />
+              </PayPalScriptProvider>
+            </>
+          )}
 
           <p className="text-[12px] text-navy/50 leading-relaxed mt-5">{c.mxn}</p>
           <p className="text-[12px] text-navy/50 leading-relaxed mt-2">{c.secure}</p>

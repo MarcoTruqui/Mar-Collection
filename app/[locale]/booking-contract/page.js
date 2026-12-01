@@ -20,11 +20,11 @@ const COUNTRY_CODES = [
 
 const PROGRESS_STEPS = ['details', 'preview', 'sign']
 
-// After signing, guests go straight to /booking-payment (50% deposit, or 100%
-// if arriving within 14 days). Turned on by the setting
-// NEXT_PUBLIC_PAYMENTS_ENABLED=true (in Vercel, together with the live Stripe
-// and PayPal keys). Without it, signing ends on a thank-you screen as before.
-const PAYMENT_ENABLED = process.env.NEXT_PUBLIC_PAYMENTS_ENABLED === 'true'
+// After signing, guests go straight to /booking-payment (deposit, or 100% if
+// arrival is close). Turned on by the server setting PAYMENTS_ENABLED=true in
+// Vercel — the server tells this page via /api/contract-lookup
+// (booking.paymentsEnabled), so no rebuild is needed to switch it on or off.
+// Without it, signing ends on a thank-you screen as before.
 
 function fmt(dateStr) {
   if (!dateStr) return ''
@@ -41,14 +41,14 @@ function computeAge(dob) {
   return a
 }
 
-function ProgressBar({ step, t }) {
+function ProgressBar({ step, t, payEnabled }) {
   const idx = PROGRESS_STEPS.indexOf(step)
   const finished = step === 'processing' || step === 'done'
   const items = [
     { key: 'details', label: t.contract.progInfo },
     { key: 'preview', label: t.contract.progContract },
     { key: 'sign', label: t.contract.progSign },
-    ...(PAYMENT_ENABLED ? [{ key: 'pay', label: t.contract.progPay }] : []),
+    ...(payEnabled ? [{ key: 'pay', label: t.contract.progPay }] : []),
   ]
   return (
     <div className="flex items-center justify-center mb-6">
@@ -235,7 +235,7 @@ function ContractPageContent() {
         setSubmitting(false)
         return
       }
-      if (PAYMENT_ENABLED) {
+      if (booking?.paymentsEnabled) {
         const localePrefix = lang === 'es' ? '/es' : ''
         window.location.href = `${localePrefix}/booking-payment?token=${encodeURIComponent(token)}`
         return
@@ -293,7 +293,7 @@ function ContractPageContent() {
               <div className="flex justify-between"><span className="text-white/60">{t.contract.guests}</span><span>{booking.numGuests}</span></div>
             </div>
 
-            <ProgressBar step={step} t={t} />
+            <ProgressBar step={step} t={t} payEnabled={!!booking?.paymentsEnabled} />
           </>
         )}
 

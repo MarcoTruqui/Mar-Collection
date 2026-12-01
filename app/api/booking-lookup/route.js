@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { loadBookingState, PaymentError } from '@/lib/payments'
+import { paypalClientId } from '@/lib/paypal'
 
 // Each request looks up a different live booking by token — never prerender or cache.
 export const dynamic = 'force-dynamic'
@@ -19,6 +20,7 @@ export async function GET(request) {
       checkout: booking.checkout,
       numGuests: booking.numGuests,
       plan,
+      paypalClientId: paypalClientId(), // public by design — needed by the PayPal buttons
     })
   } catch (error) {
     if (error instanceof PaymentError) {
