@@ -22,6 +22,13 @@ export async function GET(request) {
     if (booking.status === 'Completed') {
       return NextResponse.json({ error: 'This contract has already been signed.' }, { status: 400 })
     }
+    if (booking.status === 'Expired') {
+      return NextResponse.json({
+        error: booking.language === 'es'
+          ? 'Este enlace de reserva expiró y las fechas se liberaron. Por favor reserva de nuevo en truqui.com.'
+          : 'This booking link has expired and the dates were released. Please book again on truqui.com.',
+      }, { status: 400 })
+    }
     if (booking.status !== 'Pending') {
       return NextResponse.json({ error: 'This booking link is no longer valid.' }, { status: 400 })
     }
