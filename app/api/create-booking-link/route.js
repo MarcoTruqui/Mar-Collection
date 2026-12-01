@@ -1,3 +1,4 @@
+import { appBaseUrl } from '@/lib/siteUrl'
 import { NextResponse } from 'next/server'
 import { resolveBooking, BookingValidationError } from '@/lib/bookingValidation'
 import { createBookingLink, slugToVillaName } from '@/lib/appsScript'
@@ -33,7 +34,7 @@ export async function POST(request) {
     // The contract itself is filled out and signed on our own site now (not
     // Apps Script's page) — see /booking-contract. Apps Script's own link is
     // ignored; we only need the token it generated.
-    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
+    const siteUrl = appBaseUrl()
     const localePrefix = lang === 'es' ? '/es' : ''
     return NextResponse.json({ url: `${siteUrl}${localePrefix}/booking-contract?token=${token}` })
   } catch (error) {

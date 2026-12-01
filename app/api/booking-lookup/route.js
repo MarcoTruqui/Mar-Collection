@@ -1,40 +1,29 @@
 import { NextResponse } from 'next/server'
-import properties from '@/data/properties'
-import { getBookingByToken, villaNameToSlug } from '@/lib/appsScript'
+import { loadBookingState, PaymentError } from '@/lib/payments'
 
 // Each request looks up a different live booking by token — never prerender or cache.
 export const dynamic = 'force-dynamic'
 
-// Display-only lookup for the /booking-payment page — shows the guest what
-// they're about to pay for. The routes that actually create the charge
-// (create-checkout-session-from-token, paypal/*-from-token) do their own
-// independent lookup, so this route being display-only can't be tampered
-// with to affect what's charged.
+// Display lookup for the /booking-payment page: the booking plus what's due
+// now (deposit / full / balance). The routes that actually charge do their own
+// independent lookup, so nothing here can be tampered with to change a charge.
 export async function GET(request) {
   try {
     const token = new URL(request.url).searchParams.get('token')
-    if (!token) {
-      return NextResponse.json({ error: 'Missing token.' }, { status: 400 })
-    }
-
-    const booking = await getBookingByToken(token)
-    if (booking.status !== 'Completed') {
-      return NextResponse.json({ error: 'This booking has not finished signing yet.' }, { status: 400 })
-    }
-
-    const slug = villaNameToSlug(booking.villa)
-    const property = properties.find(p => p.slug === slug)
-
+    const { booking, plan, slug, propertyName, currency } = await loadBookingState(token)
     return NextResponse.json({
-      propertyName: property?.name || booking.villa,
+      propertyName,
       slug,
-      price: Number(booking.price),
-      currency: booking.currency,
+      currency,
       checkin: booking.checkin,
       checkout: booking.checkout,
       numGuests: booking.numGuests,
+      plan,
     })
   } catch (error) {
+    if (error instanceof PaymentError) {
+      return NextResponse.json({ error: error.message }, { status: 400 })
+    }
     console.error('booking-lookup error:', error)
     return NextResponse.json({ error: 'Booking not found.' }, { status: 404 })
   }

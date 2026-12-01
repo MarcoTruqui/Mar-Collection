@@ -40,6 +40,10 @@ export async function GET(request) {
       language: booking.language || 'en',
       group: booking.group || '',
       agentName: booking.agentName || '',
+      // The payment schedule exactly as the Apps Script computes it — the same
+      // one printed in the signed contract PDF and charged on /booking-payment.
+      paymentPlan: booking.paymentPlan || '',
+      installments: Array.isArray(booking.installments) ? booking.installments : [],
     })
   } catch (error) {
     console.error('contract-lookup error:', error)

@@ -20,10 +20,11 @@ const COUNTRY_CODES = [
 
 const PROGRESS_STEPS = ['details', 'preview', 'sign']
 
-// Temporary switch: while payments aren't live yet, signing a contract ends
-// on a thank-you screen instead of redirecting to /booking-payment. Flip to
-// true once real Stripe/PayPal keys are in and payment should resume.
-const PAYMENT_ENABLED = false
+// After signing, guests go straight to /booking-payment (50% deposit, or 100%
+// if arriving within 14 days). Turned on by the setting
+// NEXT_PUBLIC_PAYMENTS_ENABLED=true (in Vercel, together with the live Stripe
+// and PayPal keys). Without it, signing ends on a thank-you screen as before.
+const PAYMENT_ENABLED = process.env.NEXT_PUBLIC_PAYMENTS_ENABLED === 'true'
 
 function fmt(dateStr) {
   if (!dateStr) return ''
@@ -272,7 +273,7 @@ function ContractPageContent() {
     ? getClauses({
         lang, checkin: booking.checkin, checkout: booking.checkout, currency: booking.currency,
         price: booking.price, group: booking.group, villa: booking.villa, numGuests: booking.numGuests,
-        isWebsiteBooking,
+        isWebsiteBooking, installments: booking.installments,
       })
     : []
 
