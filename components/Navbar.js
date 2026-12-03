@@ -23,9 +23,16 @@ export default function Navbar() {
   // scrolling down past the top, so it stops covering buttons further down
   // the page, and brings it back on any scroll up or near the top.
   useEffect(() => {
+    // Over a full-bleed hero (homepage, marked data-hero) the header stays
+    // transparent until the visitor has scrolled through HALF the hero, so the
+    // photos stay fully visible; on every other page it turns solid right away.
+    function solidAfter() {
+      const hero = document.querySelector('[data-hero]')
+      return hero ? hero.offsetHeight / 2 : 20
+    }
     function onScroll() {
       const y = window.scrollY
-      setScrolled(y > 20)
+      setScrolled(y > solidAfter())
       if (y < 80) {
         setHidden(false)
       } else {
@@ -33,9 +40,10 @@ export default function Navbar() {
       }
       lastScrollY.current = y
     }
+    onScroll() // correct state immediately on arrival / page change
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+  }, [pathname])
 
   // Never stay hidden while the mobile menu is open.
   useEffect(() => {
@@ -77,36 +85,54 @@ export default function Navbar() {
   // Transparent with light text only while sitting on top of the homepage video.
   const solid = scrolled || menuOpen || normalizedPath !== '/'
 
-  const linkBase = 'text-[12px] uppercase tracking-[0.16em] transition-colors'
+  // Everything that changes between "over the photo" and "solid" eases over
+  // FADE (0.7s) instead of snapping.
+  const FADE = 'duration-700 ease-in-out'
+  const linkBase = `text-[12px] uppercase tracking-[0.16em] transition-colors ${FADE}`
   const linkIdle = solid ? 'text-navy/75 hover:text-navy' : 'text-white/85 hover:text-white'
   const linkActive = solid ? 'text-navy' : 'text-white'
   const underline = 'relative after:absolute after:left-0 after:-bottom-1.5 after:h-px after:w-full after:bg-current'
-  const chip = `text-[11px] tracking-[0.16em] px-2.5 py-1 border transition-colors ${
+  const chip = `text-[11px] tracking-[0.16em] px-2.5 py-1 border transition-colors ${FADE} ${
     solid ? 'border-navy/25 text-navy/70 hover:border-navy hover:text-navy' : 'border-white/40 text-white/85 hover:border-white hover:text-white'
   }`
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        solid
-          ? 'bg-bone/95 backdrop-blur-sm border-b border-navy/10 py-2.5'
-          // Over the video: a soft, feathered shade (darkens + slightly blurs,
-          // fading out below the bar) so the menu reads but the video shows through.
-          : "border-b border-transparent py-4 before:content-[''] before:absolute before:inset-x-0 before:top-0 before:h-[165%] before:-z-10 before:pointer-events-none before:bg-gradient-to-b before:from-black/55 before:via-black/25 before:to-transparent before:backdrop-blur-[3px] before:[mask-image:linear-gradient(to_bottom,black_45%,transparent)]"
+      className={`fixed top-0 left-0 right-0 z-50 transition-[padding,transform] ${FADE} ${
+        solid ? 'py-2.5' : 'py-4'
       } ${hidden ? '-translate-y-full' : 'translate-y-0'} lg:translate-y-0`}
     >
+      {/* Two background layers that CROSS-FADE (instead of swapping instantly):
+          the bone bar fades in, the feathered dark shade over the photo fades out. */}
+      <div
+        aria-hidden
+        className={`absolute inset-0 -z-10 bg-bone/95 backdrop-blur-sm border-b border-navy/10 transition-opacity ${FADE} ${solid ? 'opacity-100' : 'opacity-0'}`}
+      />
+      <div
+        aria-hidden
+        className={`absolute inset-x-0 top-0 h-[165%] -z-10 pointer-events-none bg-gradient-to-b from-black/55 via-black/25 to-transparent backdrop-blur-[3px] [mask-image:linear-gradient(to_bottom,black_45%,transparent)] transition-opacity ${FADE} ${solid ? 'opacity-0' : 'opacity-100'}`}
+      />
+
       <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-10 flex items-center justify-between">
-        {/* Logo */}
-        {/* Wordmark — white over the homepage video, ink everywhere else.
-            The link box keeps the header at 77px (phone) / 85px (desktop). */}
-        <Link href="/" className="flex items-center h-14 md:h-16 group" aria-label={BRAND_NAME}>
+        {/* Wordmark — white over the photos, ink once solid; the two versions are
+            stacked and cross-fade. The link box keeps the header at 77px / 85px. */}
+        <Link href="/" className="relative flex items-center h-14 md:h-16 group" aria-label={BRAND_NAME}>
           <Image
-            src={solid ? BRAND_WORDMARK : BRAND_WORDMARK_LIGHT}
+            src={BRAND_WORDMARK}
             alt={BRAND_NAME}
             width={BRAND_WORDMARK_SIZE.width}
             height={BRAND_WORDMARK_SIZE.height}
             priority
-            className={`h-[30px] md:h-[38px] w-auto group-hover:opacity-75 transition-opacity ${solid ? '' : 'drop-shadow-[0_1px_6px_rgba(0,0,0,0.35)]'}`}
+            className={`h-[30px] md:h-[38px] w-auto transition-opacity ${FADE} ${solid ? 'opacity-100 group-hover:opacity-75' : 'opacity-0'}`}
+          />
+          <Image
+            src={BRAND_WORDMARK_LIGHT}
+            alt=""
+            aria-hidden
+            width={BRAND_WORDMARK_SIZE.width}
+            height={BRAND_WORDMARK_SIZE.height}
+            priority
+            className={`absolute left-0 top-1/2 -translate-y-1/2 h-[30px] md:h-[38px] w-auto drop-shadow-[0_1px_6px_rgba(0,0,0,0.35)] transition-opacity ${FADE} ${solid ? 'opacity-0' : 'opacity-100 group-hover:opacity-75'}`}
           />
         </Link>
 
@@ -175,7 +201,7 @@ export default function Navbar() {
           </button>
           <Link
             href="/properties"
-            className={`ml-2 text-[12px] uppercase tracking-[0.16em] px-5 py-2.5 transition-colors ${
+            className={`ml-2 text-[12px] uppercase tracking-[0.16em] px-5 py-2.5 transition-colors ${FADE} ${
               solid ? 'bg-navy text-bone hover:bg-gold' : 'bg-bone text-navy hover:bg-white'
             }`}
           >
@@ -187,14 +213,14 @@ export default function Navbar() {
         <div className="lg:hidden flex items-center gap-3">
           <Link
             href="/properties"
-            className={`text-[11px] uppercase tracking-[0.16em] px-3.5 py-2 ${
+            className={`text-[11px] uppercase tracking-[0.16em] px-3.5 py-2 transition-colors ${FADE} ${
               solid ? 'bg-navy text-bone' : 'bg-bone text-navy'
             }`}
           >
             {t.nav.bookNow}
           </Link>
           <button
-            className={`p-1 ${solid ? 'text-navy' : 'text-white'}`}
+            className={`p-1 transition-colors ${FADE} ${solid ? 'text-navy' : 'text-white'}`}
             onClick={() => setMenuOpen(prev => !prev)}
             aria-label="Toggle menu"
           >

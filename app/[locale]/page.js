@@ -246,7 +246,7 @@ export default function HomePage() {
   return (
     <>
       {/* ── HERO ─────────────────────────────────────────────── */}
-      <section className="relative h-[60svh] min-h-[420px] md:h-[92vh] md:min-h-[640px]">
+      <section data-hero className="relative h-[60svh] min-h-[420px] md:h-[92vh] md:min-h-[640px]">
         <div className="absolute inset-0 bg-navy overflow-hidden">
           {/* Signature villas crossfade (chosen over the old sea video, 2026-11-30;
               components/HeroVideo.js is kept in case it's wanted again) */}
@@ -257,11 +257,11 @@ export default function HomePage() {
         </div>
 
         <div className="relative z-10 h-full max-w-7xl mx-auto px-5 sm:px-6 lg:px-10 flex flex-col justify-end pb-16 md:pb-40">
-          <p className="text-[11px] uppercase tracking-label text-white/90 mb-4 text-contour">{c.place}</p>
-          <h1 className="font-serif font-light text-white text-contour text-[42px] leading-[1.02] sm:text-6xl md:text-[84px] md:leading-[0.98] whitespace-pre-line max-w-4xl">
+          <p className="text-[11px] uppercase tracking-label text-white/90 mb-4">{c.place}</p>
+          <h1 className="font-serif font-light text-white text-[42px] leading-[1.02] sm:text-6xl md:text-[84px] md:leading-[0.98] whitespace-pre-line max-w-4xl">
             {c.headline}
           </h1>
-          <p className="hidden md:block text-white/95 text-lg font-light text-contour mt-6 max-w-xl">{c.sub}</p>
+          <p className="hidden md:block text-white/95 text-lg font-light mt-6 max-w-xl">{c.sub}</p>
         </div>
 
         {/* Desktop: search sits on the bottom edge of the hero */}

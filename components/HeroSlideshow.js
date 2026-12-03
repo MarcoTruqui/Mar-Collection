@@ -70,10 +70,10 @@ export default function HeroSlideshow({ lang = 'en' }) {
         href={`/properties/${current.slug}`}
         className="absolute z-20 right-5 top-[92px] md:top-auto md:right-10 md:bottom-[136px] text-right group"
       >
-        <span className="block text-[10px] uppercase tracking-label text-white/80 text-contour">
+        <span className="block text-[10px] uppercase tracking-label text-white/80">
           {current.place}
         </span>
-        <span className="block font-serif text-xl md:text-2xl text-white text-contour group-hover:underline underline-offset-4 decoration-1">
+        <span className="block font-serif text-xl md:text-2xl text-white group-hover:underline underline-offset-4 decoration-1">
           {current.name} <span aria-hidden>→</span>
         </span>
         <span className="flex justify-end gap-1.5 mt-2.5" aria-hidden>
