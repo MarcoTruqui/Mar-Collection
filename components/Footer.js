@@ -64,6 +64,7 @@ export default function Footer() {
               <li><Link href="/guides" className={link}>{t.footer.guides}</Link></li>
               <li><Link href="/faq" className={link}>{t.footer.faq}</Link></li>
               <li><Link href="/contact" className={link}>{t.nav.contact}</Link></li>
+              <li><Link href="/my-booking" className={link}>{lang === 'es' ? 'Mi reserva' : 'My booking'}</Link></li>
             </ul>
           </div>
 

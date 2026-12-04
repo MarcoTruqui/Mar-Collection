@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import Link from '@/components/LocaleLink'
 import { notFound } from 'next/navigation'
-import { X } from 'lucide-react'
+import { X, ChevronLeft, ChevronRight } from 'lucide-react'
 import { useState, useEffect, useRef } from 'react'
 import properties from '@/data/properties'
 import BookingWidget from '@/components/BookingWidget'
@@ -15,44 +15,110 @@ import InquiryForm from '@/components/InquiryForm'
 
 const WHATSAPP = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '523221355153'
 
+// Full-screen photo viewer. The page behind is darkened AND blurred so the
+// photo is the only thing in focus; solid round arrow buttons (always visible
+// against any photo); keyboard ←/→/Esc; swipe on phones; thumbnail strip on
+// larger screens.
 function GalleryLightbox({ images, startIndex, onClose, propertyName }) {
   const [current, setCurrent] = useState(startIndex)
+  const touchX = useRef(null)
+  const thumbsRef = useRef(null)
+  const n = images.length
+  const prev = () => setCurrent(i => (i - 1 + n) % n)
+  const next = () => setCurrent(i => (i + 1) % n)
 
   useEffect(() => {
     function onKey(e) {
       if (e.key === 'Escape') onClose()
-      if (e.key === 'ArrowRight') setCurrent(i => (i + 1) % images.length)
-      if (e.key === 'ArrowLeft') setCurrent(i => (i - 1 + images.length) % images.length)
+      if (e.key === 'ArrowRight') next()
+      if (e.key === 'ArrowLeft') prev()
     }
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [images.length, onClose])
+    // Freeze the page behind the viewer while it's open
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.body.style.overflow = prevOverflow
+    }
+  }, [n, onClose]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Keep the active thumbnail in view, and pre-load the neighbours
+  useEffect(() => {
+    thumbsRef.current?.querySelector(`[data-i="${current}"]`)?.scrollIntoView({ block: 'nearest', inline: 'center' })
+    ;[images[(current + 1) % n], images[(current - 1 + n) % n]].forEach(src => { const im = new window.Image(); im.src = src })
+  }, [current, images, n])
+
+  const arrow = 'absolute top-1/2 -translate-y-1/2 z-10 w-11 h-11 md:w-14 md:h-14 rounded-full bg-white/95 text-navy shadow-[0_4px_20px_rgba(0,0,0,0.35)] flex items-center justify-center hover:bg-white hover:scale-105 transition'
 
   return (
-    <div className="fixed inset-0 z-[60] bg-[#1d1a17]/97 flex items-center justify-center" onClick={onClose}>
-      <button onClick={onClose} className="absolute top-5 right-5 text-white/70 hover:text-white z-10" aria-label="Close">
-        <X size={26} strokeWidth={1.25} />
-      </button>
-      <button
-        onClick={e => { e.stopPropagation(); setCurrent(i => (i - 1 + images.length) % images.length) }}
-        className="absolute left-3 md:left-6 top-1/2 -translate-y-1/2 text-white/60 hover:text-white text-4xl font-light z-10 px-2"
-        aria-label="Previous photo"
-      >
-        ‹
-      </button>
-      <div className="relative w-full max-w-5xl h-[80vh] mx-10" onClick={e => e.stopPropagation()}>
-        <Image src={images[current]} alt={`${propertyName} — photo ${current + 1}`} fill className="object-contain" sizes="90vw" />
+    <div
+      className="fixed inset-0 z-[60] bg-black/75 backdrop-blur-xl flex flex-col"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${propertyName} photos`}
+    >
+      {/* Top bar: counter + close */}
+      <div className="flex items-center justify-between px-4 md:px-8 pt-4 md:pt-6 text-white">
+        <p className="text-[12px] tracking-[0.2em] text-white/80">{current + 1} / {n}</p>
+        <button
+          onClick={onClose}
+          className="w-11 h-11 rounded-full bg-white/95 text-navy flex items-center justify-center shadow-[0_4px_20px_rgba(0,0,0,0.35)] hover:bg-white transition"
+          aria-label="Close"
+        >
+          <X size={20} strokeWidth={1.75} />
+        </button>
       </div>
-      <button
-        onClick={e => { e.stopPropagation(); setCurrent(i => (i + 1) % images.length) }}
-        className="absolute right-3 md:right-6 top-1/2 -translate-y-1/2 text-white/60 hover:text-white text-4xl font-light z-10 px-2"
-        aria-label="Next photo"
+
+      {/* Photo */}
+      <div
+        className="relative flex-1 mx-2 md:mx-24 my-3 md:my-5"
+        onClick={e => e.stopPropagation()}
+        onTouchStart={e => { touchX.current = e.touches[0].clientX }}
+        onTouchEnd={e => {
+          if (touchX.current === null) return
+          const dx = e.changedTouches[0].clientX - touchX.current
+          if (Math.abs(dx) > 40) (dx < 0 ? next : prev)()
+          touchX.current = null
+        }}
       >
-        ›
+        <Image
+          key={images[current]}
+          src={images[current]}
+          alt={`${propertyName} — photo ${current + 1}`}
+          fill
+          className="object-contain animate-[fadeIn_250ms_ease-out]"
+          sizes="(max-width: 768px) 100vw, 85vw"
+          priority
+        />
+      </div>
+
+      <button onClick={e => { e.stopPropagation(); prev() }} className={`${arrow} left-3 md:left-6`} aria-label="Previous photo">
+        <ChevronLeft size={24} strokeWidth={1.75} />
       </button>
-      <p className="absolute bottom-5 left-1/2 -translate-x-1/2 text-white/50 text-xs tracking-[0.2em]">
-        {current + 1} / {images.length}
-      </p>
+      <button onClick={e => { e.stopPropagation(); next() }} className={`${arrow} right-3 md:right-6`} aria-label="Next photo">
+        <ChevronRight size={24} strokeWidth={1.75} />
+      </button>
+
+      {/* Thumbnails (tablets and up) */}
+      <div
+        ref={thumbsRef}
+        className="hidden md:flex gap-2 overflow-x-auto px-8 pb-6 justify-start [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        onClick={e => e.stopPropagation()}
+      >
+        {images.map((src, i) => (
+          <button
+            key={src}
+            data-i={i}
+            onClick={() => setCurrent(i)}
+            className={`relative shrink-0 w-20 h-14 overflow-hidden transition ${i === current ? 'ring-2 ring-white opacity-100' : 'opacity-45 hover:opacity-80'}`}
+            aria-label={`Photo ${i + 1}`}
+          >
+            <Image src={src} alt="" fill className="object-cover" sizes="80px" />
+          </button>
+        ))}
+      </div>
     </div>
   )
 }

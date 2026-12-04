@@ -108,3 +108,9 @@
 @media (prefers-reduced-motion: reduce) {
   .intro-in { animation: none; }
 }
+
+/* Photo viewer: soft fade when switching photos */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}

@@ -15,7 +15,10 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [exploreOpen, setExploreOpen] = useState(false)
   const pathname = usePathname()
-  const normalizedPath = pathname.replace(/^\/es(?=\/|$)/, '') || '/'
+  // Strip the locale prefix. On the server the English homepage arrives as "/en"
+  // (internal rewrite of "/"), so both /es and /en must be removed — otherwise
+  // the first paint renders the solid header over the hero.
+  const normalizedPath = pathname.replace(/^\/(es|en)(?=\/|$)/, '') || '/'
   const exploreRef = useRef(null)
   const lastScrollY = useRef(0)
 
@@ -80,6 +83,7 @@ export default function Navbar() {
   const endLinks = [
     { href: '/about', label: t.nav.about },
     { href: '/contact', label: t.nav.contact },
+    { href: '/my-booking', label: lang === 'es' ? 'Mi reserva' : 'My booking' },
   ]
 
   // Transparent with light text only while sitting on top of the homepage video.
@@ -137,7 +141,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden lg:flex items-center gap-9">
+        <nav className="hidden lg:flex items-center gap-6 xl:gap-9">
           {navLinks.map(link => (
             <Link
               key={link.href}
@@ -180,11 +184,13 @@ export default function Navbar() {
             )}
           </div>
 
+          {/* "My booking" shows in the top bar only on wide screens (1280px+); below
+              that it would crowd the logo — it stays in the phone menu and footer. */}
           {endLinks.map(link => (
             <Link
               key={link.href}
               href={link.href}
-              className={`${linkBase} ${normalizedPath === link.href ? `${linkActive} ${underline}` : linkIdle}`}
+              className={`${linkBase} ${link.href === "/my-booking" ? "hidden xl:inline" : ""} ${normalizedPath === link.href ? `${linkActive} ${underline}` : linkIdle}`}
             >
               {link.label}
             </Link>
