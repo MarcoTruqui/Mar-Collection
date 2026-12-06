@@ -30,7 +30,14 @@ La generosa sala y comedor de planta abierta desemboca en una terraza con alberc
 Con las calles empedradas, galerías de arte y afamados restaurantes de mariscos de Bucerías a pocos pasos, Villa Girasol ofrece privacidad total y serenidad frente al mar con un pueblo vibrante a la vuelta de la esquina.`,
     amenities: ['Beachfront — Direct Beach Access', 'Private Pool', 'Ocean Views', 'Air Conditioning', 'High-Speed WiFi', 'Fully Equipped Kitchen', 'Outdoor Dining Area', 'Multiple Terraces', 'Smart TV / Streaming', 'Washer & Dryer', 'Covered Parking', 'Daily Housekeeping', 'BBQ Grill', 'Outdoor Shower', 'Concierge Service'],
     amenitiesEs: ['Frente al mar — Acceso directo a la playa', 'Alberca privada', 'Vistas al océano', 'Aire acondicionado', 'WiFi de alta velocidad', 'Cocina totalmente equipada', 'Área de comedor exterior', 'Múltiples terrazas', 'Smart TV / Streaming', 'Lavadora y secadora', 'Estacionamiento techado', 'Limpieza diaria', 'Asador', 'Regadera exterior', 'Servicio de concierge'],
-    images: Array.from({length: 56}, (_, i) => `https://res.cloudinary.com/dwutnv1bb/image/upload/girasol_${String(i+1).padStart(2,'0')}.jpg`),
+    // Hand-picked first five (Marco, 2026-12-06): pool + beach, living room,
+    // main bedroom, covered terrace, pool — not only pool shots. The rest follow
+    // in their original order.
+    images: (() => {
+      const lead = [2, 15, 26, 7, 3]
+      const order = [...lead, ...Array.from({length: 56}, (_, i) => i + 1).filter(n => !lead.includes(n))]
+      return order.map(n => `https://res.cloudinary.com/dwutnv1bb/image/upload/girasol_${String(n).padStart(2,'0')}.jpg`)
+    })(),
   },
 
   {

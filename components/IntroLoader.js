@@ -5,8 +5,8 @@ import Image from 'next/image'
 import { BRAND_NAME, BRAND_WORDMARK, BRAND_WORDMARK_SIZE } from '@/lib/brand'
 
 // Opening screen: the Truqui Collection wordmark on bone, shown every time the
-// site is opened. It fades in, holds briefly while the page loads, then lifts
-// away to reveal the page. Never blocks for long: hard cap ~2.6 s.
+// site is opened. It fades in, holds for 4 s, then lifts
+// away to reveal the page.
 export default function IntroLoader() {
   const [phase, setPhase] = useState('in') // in | shown | out | done
 
@@ -22,10 +22,8 @@ export default function IntroLoader() {
       setPhase('out')
       later(() => setPhase('done'), reduceMotion ? 200 : 750)
     }
-    // Hold at least 1.3 s so the name registers; leave sooner after load if
-    // the page took longer; never hold longer than 2.6 s.
-    later(leave, reduceMotion ? 400 : 1300)
-    later(leave, 2600)
+    // Hold the wordmark on screen for 4 s (Marco, 2026-12-06), then fade away.
+    later(leave, reduceMotion ? 400 : 4000)
 
     return () => timers.forEach(clearTimeout)
   }, [])
