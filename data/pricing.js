@@ -54,6 +54,16 @@ export const DISCOUNTS = {
 // replaces the old per-property flat-dollar service fee.
 export const SERVICE_FEE_PERCENT = 5
 
+// ── YEARLY INCREASES ─────────────────────────────────────────────────────────
+// Backup copy of the pricing sheet's "Increases" tab, used only if the sheet
+// can't be reached. `year` is when the pricing year starts (Nov 1).
+export const ANNUAL_INCREASES = [
+  { year: 2027, percent: 5 },
+  { year: 2028, percent: 5 },
+  { year: 2029, percent: 5 },
+  { year: 2030, percent: 5 },
+]
+
 // ── EXCHANGE RATE ─────────────────────────────────────────────────────────────
 // All prices above are set in USD. Every payment is actually charged in MXN
 // (avoids the ~4% foreign-currency fee on USD charges), converted using this
