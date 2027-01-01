@@ -14,7 +14,7 @@ const IMG = id => `https://res.cloudinary.com/dwutnv1bb/image/upload/${id}.jpg`
 const copy = {
   en: {
     metaTitle: 'Punta Mita Villa Rentals & Guide — Golf, Beach Clubs, Surf',
-    metaDescription: 'Punta Mita villa rentals with a golf cart and optional club membership, plus a guide to the peninsula: two Jack Nicklaus golf courses, four beach clubs, tennis, surf, the Marietas Islands and where to eat.',
+    metaDescription: 'Punta Mita villa rentals with a golf cart and optional club membership, plus a guide to the peninsula: two Jack Nicklaus golf courses, five beach clubs, tennis, surf, the Marietas Islands and where to eat.',
     breadcrumbHome: 'Home',
     eyebrow: 'Riviera Nayarit',
     title: 'Punta Mita Villa Rentals',
@@ -23,7 +23,7 @@ const copy = {
       ['1,500', 'acres, behind gates'],
       ['9.5 mi', 'of Pacific coastline'],
       ['36', 'holes by Jack Nicklaus'],
-      ['4', 'beach clubs'],
+      ['5', 'beach clubs'],
     ],
     introTitle: 'Get to Know Punta Mita',
     intro: [
@@ -43,6 +43,7 @@ const copy = {
       ['Kupuri Beach Club', 'On Litibú Bay, and the best choice with children: it has a kids’ club, a shallow wading pool and a clubhouse for teenagers. Adults get a restaurant, a spa, water sports and Asai, a Japanese restaurant.'],
       ['Sufi Ocean Club', 'On the calmer bay side. It has a saltwater pool, steps into the bay from the pier, and a kitchen that mixes Mexican and Mediterranean cooking.'],
       ['Sea Breeze Beach Club', 'At The St. Regis, facing the Pacific, with a large infinity pool and a restaurant. Space for club members is limited and first come, first served.'],
+      ['El Surf Club', 'On the sand at La Lancha, the most consistent surf break in the area. It’s the barefoot one, with fresh seafood and cold drinks between waves and views of the Marietas Islands. Surfboards, paddleboards and boogie boards are available to rent.'],
     ],
     golfTitle: 'Golf on the Pacific',
     golf: [
@@ -86,7 +87,7 @@ const copy = {
   },
   es: {
     metaTitle: 'Renta de Villas en Punta Mita y Guía — Golf, Clubes de Playa, Surf',
-    metaDescription: 'Renta de villas en Punta Mita con carrito de golf y membresía opcional de los clubes, y una guía de la península: dos campos de golf de Jack Nicklaus, cuatro clubes de playa, tenis, surf, las Islas Marietas y dónde comer.',
+    metaDescription: 'Renta de villas en Punta Mita con carrito de golf y membresía opcional de los clubes, y una guía de la península: dos campos de golf de Jack Nicklaus, cinco clubes de playa, tenis, surf, las Islas Marietas y dónde comer.',
     breadcrumbHome: 'Inicio',
     eyebrow: 'Riviera Nayarit',
     title: 'Renta de Villas en Punta Mita',
@@ -95,7 +96,7 @@ const copy = {
       ['600 ha', 'en una comunidad privada'],
       ['15 km', 'de costa en el Pacífico'],
       ['36', 'hoyos de Jack Nicklaus'],
-      ['4', 'clubes de playa'],
+      ['5', 'clubes de playa'],
     ],
     introTitle: 'Conoce Punta Mita',
     intro: [
@@ -115,6 +116,7 @@ const copy = {
       ['Kupuri Beach Club', 'En la Bahía de Litibú, y la mejor opción si viajas con niños: tiene club infantil, chapoteadero y una casa club para adolescentes. Para los adultos hay restaurante, spa, deportes acuáticos y Asai, un restaurante japonés.'],
       ['Sufi Ocean Club', 'Del lado más tranquilo, el de la bahía. Tiene alberca de agua salada, acceso al mar desde el muelle y una cocina que mezcla lo mexicano con lo mediterráneo.'],
       ['Sea Breeze Beach Club', 'En el St. Regis, frente al Pacífico, con una gran alberca infinita y restaurante. El cupo para socios del club es limitado y se asigna por orden de llegada.'],
+      ['El Surf Club', 'Sobre la arena de La Lancha, la rompiente más constante de la zona. Es el más relajado de todos, con mariscos frescos y bebidas frías entre ola y ola y vista a las Islas Marietas. Hay tablas de surf, paddleboard y boogie board en renta.'],
     ],
     golfTitle: 'Golf Frente al Pacífico',
     golf: [

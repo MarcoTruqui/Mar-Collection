@@ -226,24 +226,24 @@ El carrito de golf está incluido y es la mejor forma de moverse. También puede
     nightlyRate: 800,
     cleaningFee: 250,
     serviceFee: 150,
-    shortDescription: `Five-bedroom Punta Mita residence with a huge terrace above the golf course, a pool, a golf cart and the option to add access to the peninsula’s private clubs.`,
-    shortDescriptionEs: `Residencia de 5 habitaciones en Punta Mita con una enorme terraza sobre el campo de golf, alberca, carrito de golf y la opción de agregar acceso a los clubes privados de la península.`,
+    shortDescription: `Five-bedroom Punta Mita residence with a huge terrace above the golf course, a shared pool, a golf cart and the option to add access to the peninsula’s private clubs.`,
+    shortDescriptionEs: `Residencia de 5 habitaciones en Punta Mita con una enorme terraza sobre el campo de golf, alberca compartida, carrito de golf y la opción de agregar acceso a los clubes privados de la península.`,
     description: `The terrace is the heart of Las Terrazas G-32. It’s big enough for a long dining table, a shaded lounge, a grill and a row of sunbeds, all looking out over the fairways and palm trees of Punta Mita. Breakfast tends to start there, and so does the evening.
 
 Inside, the living room has high ceilings and glass doors that open the whole space to the view. The kitchen and dining table sit right beside it, and a second living room gives children or teenagers a place of their own.
 
-Five bedrooms and five and a half bathrooms sleep up to 12. Several rooms have two beds and there’s a built-in bunk, which makes it an easy house for two or three families to share. Downstairs, the pool is set in a garden of tall trees, with umbrellas and sunbeds along the edge.
+Five bedrooms and five and a half bathrooms sleep up to 12. Several rooms have two beds and there’s a built-in bunk, which makes it an easy house for two or three families to share. Downstairs, the shared community pool is set in a garden of tall trees, with umbrellas and sunbeds along the edge.
 
 A golf cart is included with every stay. You can also add a club membership, charged separately by the Punta Mita development, for access to its beach clubs, golf courses and tennis center, all a short ride away.`,
     descriptionEs: `La terraza es el corazón de Las Terrazas G-32. Caben una mesa larga para comer, una sala con sombra, un asador y una fila de camastros, todo con vista a los fairways y las palmeras de Punta Mita. Ahí suelen empezar los desayunos, y también las noches.
 
 Adentro, la sala tiene techos altos y puertas de cristal que abren todo el espacio hacia la vista. La cocina y el comedor están justo al lado, y una segunda sala les da su propio lugar a los niños o adolescentes.
 
-Cinco habitaciones y cinco baños y medio alojan hasta 12 huéspedes. Varias habitaciones tienen dos camas y hay una litera empotrada, así que es una casa fácil de compartir entre dos o tres familias. Abajo, la alberca está en un jardín de árboles altos, con sombrillas y camastros a la orilla.
+Cinco habitaciones y cinco baños y medio alojan hasta 12 huéspedes. Varias habitaciones tienen dos camas y hay una litera empotrada, así que es una casa fácil de compartir entre dos o tres familias. Abajo, la alberca compartida del condominio está en un jardín de árboles altos, con sombrillas y camastros a la orilla.
 
 El carrito de golf está incluido en cada estancia. También puedes agregar una membresía, que el desarrollo Punta Mita cobra por separado, para entrar a sus clubes de playa, campos de golf y centro de tenis, todo a unos minutos.`,
-    amenities: ['Pool', 'Golf Course Views', 'Golf Cart Included', 'Punta Mita Club Membership (optional, extra cost)', 'Large Terrace', 'Gated Community', 'Air Conditioning', 'High-Speed WiFi', 'Gourmet Kitchen', 'Outdoor Dining', 'Tropical Gardens', 'Smart TV / Streaming', 'Washer & Dryer', 'Covered Parking', 'Daily Housekeeping', 'Concierge Service'],
-    amenitiesEs: ['Alberca', 'Vistas al campo de golf', 'Carrito de golf incluido', 'Membresía de los clubes de Punta Mita (opcional, con costo)', 'Terraza amplia', 'Comunidad privada', 'Aire acondicionado', 'WiFi de alta velocidad', 'Cocina gourmet', 'Comedor exterior', 'Jardines tropicales', 'Smart TV / Streaming', 'Lavadora y secadora', 'Estacionamiento techado', 'Limpieza diaria', 'Servicio de concierge'],
+    amenities: ['Shared Pool', 'Golf Course Views', 'Golf Cart Included', 'Punta Mita Club Membership (optional, extra cost)', 'Large Terrace', 'Gated Community', 'Air Conditioning', 'High-Speed WiFi', 'Gourmet Kitchen', 'Outdoor Dining', 'Tropical Gardens', 'Smart TV / Streaming', 'Washer & Dryer', 'Covered Parking', 'Daily Housekeeping', 'Concierge Service'],
+    amenitiesEs: ['Alberca compartida', 'Vistas al campo de golf', 'Carrito de golf incluido', 'Membresía de los clubes de Punta Mita (opcional, con costo)', 'Terraza amplia', 'Comunidad privada', 'Aire acondicionado', 'WiFi de alta velocidad', 'Cocina gourmet', 'Comedor exterior', 'Jardines tropicales', 'Smart TV / Streaming', 'Lavadora y secadora', 'Estacionamiento techado', 'Limpieza diaria', 'Servicio de concierge'],
     images: Array.from({length: 47}, (_, i) => `https://res.cloudinary.com/dwutnv1bb/image/upload/terrazas_${String(i+1).padStart(2,'0')}.jpg`),
   },
 

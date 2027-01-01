@@ -31,9 +31,9 @@ Each property listing includes bedroom/bathroom count, maximum occupancy, nightl
 - [Villa Perico](https://www.truqui.com/properties/villa-perico): 3 bed, up to 8 guests.
 - [Villa Zenzontle](https://www.truqui.com/properties/villa-zenzontle): 4 bed, up to 10 guests.
 
-**Punta Mita** (upscale peninsula ~40 min from PVR airport, a private gated community with two Jack Nicklaus golf courses, four beach clubs and surf breaks; both villas include a golf cart; club membership is an optional add-on charged directly by the development):
+**Punta Mita** (upscale peninsula ~40 min from PVR airport, a private gated community with two Jack Nicklaus golf courses, five beach clubs (Pacífico, Kupuri, Sufi, Sea Breeze and El Surf Club at the La Lancha surf break); both villas include a golf cart; club membership is an optional add-on charged directly by the development):
 - [Palmas 8](https://www.truqui.com/properties/palmas-8): 4 bed, up to 12 guests, on the golf course with a private pool and jacuzzi.
-- [Las Terrazas G-32](https://www.truqui.com/properties/terrazas-g32): 5 bed, up to 12 guests, large terrace overlooking the golf course.
+- [Las Terrazas G-32](https://www.truqui.com/properties/terrazas-g32): 5 bed, up to 12 guests, large terrace overlooking the golf course, shared pool.
 
 **La Cruz de Huanacaxtle** (fishing-village-turned-marina town ~35 min from PVR airport):
 - [Zantamar 205B](https://www.truqui.com/properties/zantamar-205b): 2 bed, up to 6 guests.
