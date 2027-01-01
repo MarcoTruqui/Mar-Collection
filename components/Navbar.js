@@ -127,7 +127,7 @@ export default function Navbar() {
             width={BRAND_WORDMARK_SIZE.width}
             height={BRAND_WORDMARK_SIZE.height}
             priority
-            className={`h-[30px] md:h-[38px] w-auto transition-opacity ${FADE} ${solid ? 'opacity-100 group-hover:opacity-75' : 'opacity-0'}`}
+            className={`h-[32px] md:h-[40px] w-auto transition-opacity ${FADE} ${solid ? 'opacity-100 group-hover:opacity-75' : 'opacity-0'}`}
           />
           <Image
             src={BRAND_WORDMARK_LIGHT}
@@ -136,7 +136,7 @@ export default function Navbar() {
             width={BRAND_WORDMARK_SIZE.width}
             height={BRAND_WORDMARK_SIZE.height}
             priority
-            className={`absolute left-0 top-1/2 -translate-y-1/2 h-[30px] md:h-[38px] w-auto drop-shadow-[0_1px_6px_rgba(0,0,0,0.35)] transition-opacity ${FADE} ${solid ? 'opacity-0' : 'opacity-100 group-hover:opacity-75'}`}
+            className={`absolute left-0 top-1/2 -translate-y-1/2 h-[32px] md:h-[40px] w-auto drop-shadow-[0_1px_6px_rgba(0,0,0,0.35)] transition-opacity ${FADE} ${solid ? 'opacity-0' : 'opacity-100 group-hover:opacity-75'}`}
           />
         </Link>
 
