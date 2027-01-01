@@ -2,7 +2,7 @@ import properties from '@/data/properties'
 import { breadcrumbJsonLd } from '@/lib/structuredData'
 import { buildMetadata } from '@/lib/seo'
 import { getPricingConfig } from '@/lib/pricingSheet'
-import { getCurrentRate } from '@/lib/currentRate'
+import { getFromRate } from '@/lib/fromRate'
 
 const AREA_SLUGS = {
   'Punta Mita': '/punta-mita',
@@ -79,11 +79,11 @@ export default async function PropertyLayout({ children, params }) {
   const homeLabel = locale === 'es' ? 'Inicio' : 'Home'
   const propertiesLabel = locale === 'es' ? 'Propiedades' : 'Properties'
 
-  // Same live pricing-sheet rate the page itself shows, so Google sees the real price.
+  // Same "From" (low-season) rate the page itself shows.
   let fromRate = property?.nightlyRate
   if (property) {
     const { rates } = await getPricingConfig()
-    fromRate = getCurrentRate(rates, property.slug, property.nightlyRate)
+    fromRate = getFromRate(rates, property.slug, property.nightlyRate)
   }
 
   const jsonLd = property

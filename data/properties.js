@@ -195,20 +195,24 @@ Ubicada en un tranquilo vecindario a pocos pasos del vibrante centro de Bucería
     nightlyRate: 1600,
     cleaningFee: 200,
     serviceFee: 110,
-    shortDescription: 'Stunning 4-bedroom Punta Mita estate with a private pool, lush grounds, and a complimentary golf cart for exploring the peninsula.',
-    shortDescriptionEs: 'Impresionante residencia de 4 habitaciones en Punta Mita con alberca privada, jardines exuberantes y carrito de golf incluido para explorar la península.',
-    description: `Palmas 8 is one of Punta Mita's most coveted private estates — a four-bedroom sanctuary where the architecture speaks in the language of the palms, the ocean breeze, and the unhurried pace of the Mexican Pacific. Set within a prestigious gated community on the Punta Mita peninsula, this property delivers privacy, elegance, and privileged access to one of the world's most celebrated coastlines.
+    shortDescription: `Four-bedroom villa on the Punta Mita golf course, with a private pool and jacuzzi, a golf cart and the option to add access to the peninsula’s private clubs.`,
+    shortDescriptionEs: `Villa de 4 habitaciones junto al campo de golf de Punta Mita, con alberca privada y jacuzzi, carrito de golf y la opción de agregar acceso a los clubes privados de la península.`,
+    description: `Palmas 8 opens straight onto the golf course in Punta Mita. The lawn runs from the pool to the fairway with nothing in between, so most of what you see from the house is green grass, palms and sky.
 
-Four generously proportioned suites accommodate up to 12 guests, each with premium bedding, ensuite bathroom, and its own connection to the tropical gardens and ocean air that define life at Palmas 8.
+Life here happens outdoors. The living room folds open to a covered terrace with deep sofas, a raised jacuzzi looks over the pool, and there’s a long table under the pergola beside the grill. When it’s hot, the round dining room has the same view from behind glass.
 
-A complimentary golf cart is included with your stay — the ideal way to explore Punta Mita's beaches, beach clubs, and seaside restaurants at your own pace.`,
-    descriptionEs: `Palmas 8 es una de las residencias privadas más codiciadas de Punta Mita — un santuario de cuatro habitaciones donde la arquitectura habla el idioma de las palmeras, la brisa marina y el ritmo pausado del Pacífico mexicano. Ubicada dentro de una exclusiva comunidad privada en la península de Punta Mita, esta propiedad ofrece privacidad, elegancia y acceso privilegiado a una de las costas más celebradas del mundo.
+The four bedrooms sleep up to 12. The main bedroom has its own terrace overlooking the course, and there are rooms with two beds for children or friends. Warm wood shutters, pale stone and woven details run through the whole house, and there’s even a bathtub and shower open to the sky.
 
-Cuatro suites generosamente dimensionadas alojan hasta 12 huéspedes, cada una con ropa de cama premium, baño privado y conexión propia con los jardines tropicales y el aire oceánico que definen la vida en Palmas 8.
+A golf cart is included, and it’s the best way to get around. You can also add a club membership, charged separately by the Punta Mita development, for access to its beach clubs, golf courses and tennis center. That way you can spend the morning on the sand and be back at your own pool by lunch.`,
+    descriptionEs: `Palmas 8 se abre directamente al campo de golf de Punta Mita. El jardín va de la alberca al fairway sin nada de por medio, así que desde la casa ves sobre todo pasto verde, palmeras y cielo.
 
-Un carrito de golf está incluido con tu estadía — la forma ideal de explorar las playas, beach clubs y restaurantes frente al mar de Punta Mita a tu propio ritmo.`,
-    amenities: ['Private Pool', 'Golf Cart Included', 'Gated Community', 'Air Conditioning', 'High-Speed WiFi', 'Fully Equipped Kitchen', 'Outdoor Dining & Terrace', 'Tropical Gardens', 'Smart TV / Streaming', 'Washer & Dryer', 'Covered Parking', 'Daily Housekeeping', 'Concierge Service', 'Beach Club Access (nearby)'],
-    amenitiesEs: ['Alberca privada', 'Carrito de golf incluido', 'Comunidad privada', 'Aire acondicionado', 'WiFi de alta velocidad', 'Cocina totalmente equipada', 'Comedor y terraza exterior', 'Jardines tropicales', 'Smart TV / Streaming', 'Lavadora y secadora', 'Estacionamiento techado', 'Limpieza diaria', 'Servicio de concierge', 'Acceso a beach club (cercano)'],
+Aquí la vida se hace afuera. La sala se abre por completo a una terraza techada con sillones amplios, el jacuzzi elevado mira hacia la alberca y hay una mesa larga bajo la pérgola, junto al asador. Cuando hace calor, el comedor redondo tiene la misma vista detrás del cristal.
+
+Las cuatro habitaciones alojan hasta 12 huéspedes. La principal tiene su propia terraza con vista al campo, y hay cuartos con dos camas para niños o amigos. En toda la casa hay persianas de madera cálida, piedra clara y detalles tejidos, y hasta una tina y una regadera a cielo abierto.
+
+El carrito de golf está incluido y es la mejor forma de moverse. También puedes agregar una membresía, que el desarrollo Punta Mita cobra por separado, para entrar a sus clubes de playa, campos de golf y centro de tenis. Así puedes pasar la mañana en la playa y estar de vuelta en tu alberca a la hora de comer.`,
+    amenities: ['Private Pool & Jacuzzi', 'Golf Course Views', 'Golf Cart Included', 'Gated Community', 'Air Conditioning', 'High-Speed WiFi', 'Fully Equipped Kitchen', 'Outdoor Dining & Terrace', 'Tropical Gardens', 'Smart TV / Streaming', 'Washer & Dryer', 'Covered Parking', 'Daily Housekeeping', 'Concierge Service', 'Punta Mita Club Membership (optional, extra cost)'],
+    amenitiesEs: ['Alberca privada y jacuzzi', 'Vistas al campo de golf', 'Carrito de golf incluido', 'Comunidad privada', 'Aire acondicionado', 'WiFi de alta velocidad', 'Cocina totalmente equipada', 'Comedor y terraza exterior', 'Jardines tropicales', 'Smart TV / Streaming', 'Lavadora y secadora', 'Estacionamiento techado', 'Limpieza diaria', 'Servicio de concierge', 'Membresía de los clubes de Punta Mita (opcional, con costo)'],
     images: Array.from({length: 53}, (_, i) => `https://res.cloudinary.com/dwutnv1bb/image/upload/palmas_${String(i+1).padStart(2,'0')}.jpg`),
   },
 
@@ -222,20 +226,24 @@ Un carrito de golf está incluido con tu estadía — la forma ideal de explorar
     nightlyRate: 800,
     cleaningFee: 250,
     serviceFee: 150,
-    shortDescription: 'Grand 5-bedroom Punta Mita estate with breathtaking ocean views, a private pool, and a golf cart — the pinnacle of peninsula living.',
-    shortDescriptionEs: 'Gran residencia de 5 habitaciones en Punta Mita con impresionantes vistas al océano, alberca privada y carrito de golf — la cúspide del lujo en la península.',
-    description: `Las Terrazas G-32 is the crown jewel of our Punta Mita collection — a grand five-bedroom estate that defines luxury living on the Mexican Pacific. Perched within an exclusive gated community on the Punta Mita peninsula, this property commands sweeping ocean views from its signature multi-level terraces, delivering some of the most spectacular scenery on the entire Riviera Nayarit.
+    shortDescription: `Five-bedroom Punta Mita residence with a huge terrace above the golf course, a pool, a golf cart and the option to add access to the peninsula’s private clubs.`,
+    shortDescriptionEs: `Residencia de 5 habitaciones en Punta Mita con una enorme terraza sobre el campo de golf, alberca, carrito de golf y la opción de agregar acceso a los clubes privados de la península.`,
+    description: `The terrace is the heart of Las Terrazas G-32. It’s big enough for a long dining table, a shaded lounge, a grill and a row of sunbeds, all looking out over the fairways and palm trees of Punta Mita. Breakfast tends to start there, and so does the evening.
 
-Five elegantly appointed suites accommodate up to 12 guests in absolute comfort, each with premium linens, ensuite bathrooms, and curated finishes that honor the natural beauty of their surroundings. The open living and dining pavilion flows onto a breathtaking pool terrace where the infinity edge seems to dissolve into the Pacific.
+Inside, the living room has high ceilings and glass doors that open the whole space to the view. The kitchen and dining table sit right beside it, and a second living room gives children or teenagers a place of their own.
 
-A golf cart is included with every stay, giving you the freedom to explore Punta Mita's legendary beaches, world-class golf courses, spa retreats, and beachfront restaurants at your leisure.`,
-    descriptionEs: `Las Terrazas G-32 es la joya de la corona de nuestra colección en Punta Mita — una gran residencia de cinco habitaciones que define el lujo en el Pacífico mexicano. Situada dentro de una exclusiva comunidad privada en la península de Punta Mita, esta propiedad domina vistas panorámicas al océano desde sus características terrazas de varios niveles, ofreciendo algunos de los paisajes más espectaculares de toda la Riviera Nayarit.
+Five bedrooms and five and a half bathrooms sleep up to 12. Several rooms have two beds and there’s a built-in bunk, which makes it an easy house for two or three families to share. Downstairs, the pool is set in a garden of tall trees, with umbrellas and sunbeds along the edge.
 
-Cinco suites elegantemente decoradas alojan hasta 12 huéspedes con absoluta comodidad, cada una con ropa de cama premium, baños privados y acabados cuidados que honran la belleza natural del entorno. El pabellón de sala y comedor abierto desemboca en una impresionante terraza con alberca infinita que parece fundirse con el Pacífico.
+A golf cart is included with every stay. You can also add a club membership, charged separately by the Punta Mita development, for access to its beach clubs, golf courses and tennis center, all a short ride away.`,
+    descriptionEs: `La terraza es el corazón de Las Terrazas G-32. Caben una mesa larga para comer, una sala con sombra, un asador y una fila de camastros, todo con vista a los fairways y las palmeras de Punta Mita. Ahí suelen empezar los desayunos, y también las noches.
 
-Un carrito de golf está incluido en cada estadía, dándote la libertad de explorar las legendarias playas, campos de golf de clase mundial, spas y restaurantes frente al mar de Punta Mita.`,
-    amenities: ['Infinity Pool with Ocean Views', 'Golf Cart Included', 'Multi-Level Terraces', 'Gated Community', 'Air Conditioning', 'High-Speed WiFi', 'Gourmet Kitchen', 'Outdoor Dining', 'Tropical Gardens', 'Smart TV / Streaming', 'Washer & Dryer', 'Covered Parking', 'Daily Housekeeping', 'Concierge Service'],
-    amenitiesEs: ['Alberca infinita con vistas al océano', 'Carrito de golf incluido', 'Terrazas de varios niveles', 'Comunidad privada', 'Aire acondicionado', 'WiFi de alta velocidad', 'Cocina gourmet', 'Comedor exterior', 'Jardines tropicales', 'Smart TV / Streaming', 'Lavadora y secadora', 'Estacionamiento techado', 'Limpieza diaria', 'Servicio de concierge'],
+Adentro, la sala tiene techos altos y puertas de cristal que abren todo el espacio hacia la vista. La cocina y el comedor están justo al lado, y una segunda sala les da su propio lugar a los niños o adolescentes.
+
+Cinco habitaciones y cinco baños y medio alojan hasta 12 huéspedes. Varias habitaciones tienen dos camas y hay una litera empotrada, así que es una casa fácil de compartir entre dos o tres familias. Abajo, la alberca está en un jardín de árboles altos, con sombrillas y camastros a la orilla.
+
+El carrito de golf está incluido en cada estancia. También puedes agregar una membresía, que el desarrollo Punta Mita cobra por separado, para entrar a sus clubes de playa, campos de golf y centro de tenis, todo a unos minutos.`,
+    amenities: ['Pool', 'Golf Course Views', 'Golf Cart Included', 'Punta Mita Club Membership (optional, extra cost)', 'Large Terrace', 'Gated Community', 'Air Conditioning', 'High-Speed WiFi', 'Gourmet Kitchen', 'Outdoor Dining', 'Tropical Gardens', 'Smart TV / Streaming', 'Washer & Dryer', 'Covered Parking', 'Daily Housekeeping', 'Concierge Service'],
+    amenitiesEs: ['Alberca', 'Vistas al campo de golf', 'Carrito de golf incluido', 'Membresía de los clubes de Punta Mita (opcional, con costo)', 'Terraza amplia', 'Comunidad privada', 'Aire acondicionado', 'WiFi de alta velocidad', 'Cocina gourmet', 'Comedor exterior', 'Jardines tropicales', 'Smart TV / Streaming', 'Lavadora y secadora', 'Estacionamiento techado', 'Limpieza diaria', 'Servicio de concierge'],
     images: Array.from({length: 47}, (_, i) => `https://res.cloudinary.com/dwutnv1bb/image/upload/terrazas_${String(i+1).padStart(2,'0')}.jpg`),
   },
 

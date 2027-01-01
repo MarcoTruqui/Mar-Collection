@@ -3,12 +3,12 @@
 import Image from 'next/image'
 import Link from '@/components/LocaleLink'
 import { useLanguage } from '@/lib/LanguageContext'
-import { getCurrentRate } from '@/lib/currentRate'
+import { getFromRate } from '@/lib/fromRate'
 import { calculateStayPrice } from '@/lib/pricingEngine'
 
 export default function PropertyCard({ property, checkIn, checkOut, guests }) {
   const { t, lang, formatPrice, rates } = useLanguage()
-  const displayRate = getCurrentRate(rates, property.slug, property.nightlyRate)
+  const displayRate = getFromRate(rates, property.slug, property.nightlyRate)
 
   const stay = (checkIn && checkOut)
     ? calculateStayPrice(rates, property.slug, checkIn, checkOut, property.nightlyRate, property.cleaningFee)

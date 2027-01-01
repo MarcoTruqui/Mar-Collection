@@ -202,7 +202,7 @@ export default function MyBookingPage() {
               {[
                 [c.total, money(res.total, res.currency)],
                 [c.paid, money(res.paid, res.currency)],
-                [c.pending, statusKey === 'cancelled' ? '—' : res.pending > 0 ? money(res.pending, res.currency) : c.paidInFull],
+                [c.pending, statusKey === 'cancelled' || res.pending == null ? '—' : res.pending > 0 ? money(res.pending, res.currency) : c.paidInFull],
               ].map(([k, v], i) => (
                 <div key={k} className={`py-5 ${i > 0 ? 'pl-4 border-l border-navy/15' : 'pr-4'}`}>
                   <p className="text-[10px] uppercase tracking-label text-navy/50 mb-1.5">{k}</p>

@@ -8,7 +8,8 @@ import { useLanguage } from '@/lib/LanguageContext'
 import PropertyCard from '@/components/PropertyCard'
 import Calendar from '@/components/Calendar'
 import properties from '@/data/properties'
-import { getCurrentRate } from '@/lib/currentRate'
+import { getFromRate } from '@/lib/fromRate'
+import { calculateStayPrice } from '@/lib/pricingEngine'
 
 const LOCATIONS = ['Punta Mita', 'Bucerías', 'La Cruz de Huanacaxtle']
 const MIN_PRICE = 90
@@ -33,8 +34,6 @@ function isAvailable(slug, checkIn, checkOut, availability) {
 
 function PropertiesContent() {
   const { t, lang, rates } = useLanguage()
-  // Same live price the cards show, so filtering/sorting matches what guests see.
-  const rateOf = p => getCurrentRate(rates, p.slug, p.nightlyRate)
   const searchParams = useSearchParams()
 
   const [activeLocation, setActiveLocation] = useState('All')
@@ -126,6 +125,13 @@ function PropertiesContent() {
     filters.minBeds > 0 ||
     filters.minGuests > 0 ||
     (filters.checkIn && filters.checkOut)
+
+  // Same price the cards show, so filtering/sorting matches what guests see:
+  // the "From" rate, or the real nightly average once dates are applied.
+  const rateOf = p =>
+    (filters.checkIn && filters.checkOut
+      ? calculateStayPrice(rates, p.slug, filters.checkIn, filters.checkOut, p.nightlyRate, p.cleaningFee)?.averageRate
+      : null) ?? getFromRate(rates, p.slug, p.nightlyRate)
 
   const filtered = properties
     .filter(p => activeLocation === 'All' || p.location === activeLocation)

@@ -9,9 +9,10 @@ import properties from '@/data/properties'
 import BookingWidget from '@/components/BookingWidget'
 import PropertyCard from '@/components/PropertyCard'
 import { useLanguage } from '@/lib/LanguageContext'
-import { getCurrentRate } from '@/lib/currentRate'
+import { getFromRate } from '@/lib/fromRate'
 import Calendar from '@/components/Calendar'
 import InquiryForm from '@/components/InquiryForm'
+import PuntaMitaClub from '@/components/PuntaMitaClub'
 
 const WHATSAPP = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '523221355153'
 
@@ -192,7 +193,7 @@ export default function PropertyDetailPage({ params }) {
   const property = properties.find(p => p.slug === slug)
   if (!property) notFound()
 
-  const displayRate = getCurrentRate(rates, property.slug, property.nightlyRate)
+  const displayRate = getFromRate(rates, property.slug, property.nightlyRate)
   const whatsappMsg = lang === 'es'
     ? `¡Hola! Me interesa ${property.name} (${property.location}). ¿Me ayudan con disponibilidad y precios?`
     : `Hi! I'm interested in ${property.name} (${property.location}). Could you help me check availability and pricing?`
@@ -306,6 +307,8 @@ export default function PropertyDetailPage({ params }) {
                 {lang === 'es' && property.descriptionEs ? property.descriptionEs : property.description}
               </p>
             </div>
+
+            {property.location === 'Punta Mita' && <PuntaMitaClub lang={lang} />}
 
             <div className="border-t border-navy/15 pt-10 mt-14">
               <p className="eyebrow mb-6">{u.amenities}</p>
